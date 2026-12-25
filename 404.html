@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>Page Not Found — Edison Pebojot</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="section section-hero">
+    <div class="container">
+      <p class="hero-eyebrow">404 · Route Not Found</p>
+      <h1 class="hero-name">This page has moved.</h1>
+      <p class="hero-summary">
+        The portfolio has been rebuilt into a focused single-page overview of Edison Pebojot&rsquo;s
+        L3 Data Operations and Cloud Data Engineering work.
+      </p>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="./">Return to Portfolio</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

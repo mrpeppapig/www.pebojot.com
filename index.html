@@ -1,259 +1,698 @@
----
-layout: default
-title: Home
----
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
 
+  <title>Edison Pebojot — L3 Data Operations &amp; Cloud Data Engineer</title>
+  <meta name="description" content="Professional portfolio of Edison Pebojot, L3 Data Support Operations Specialist and Data Engineer specializing in GCP, BigQuery, Apache Airflow, SQL, Python, pipeline automation, and data governance.">
+  <meta name="author" content="Edison Pebojot">
 
-<div class="container-fluid p-0">
-    <div class="row">
-        <div class="col-sm-3 bg-light p-2">
-            <span class="profile-image-wrapper">
-                <a href="#" class="btn bg-transparent" style="padding: 0;" role="button">
-                    <img src="./assets/images/2.webp" class="float-left img-thumbnail profile-image-fade"
-                        sizealt="Edison Pebojot">
-                </a>
-            </span>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Edison Pebojot — L3 Data Operations &amp; Cloud Data Engineer">
+  <meta property="og:description" content="L3 Data Support Operations Specialist and Data Engineer focused on GCP, BigQuery, Apache Airflow, pipeline automation, data governance, and reducing MTTR.">
+  <meta property="og:url" content="https://mrpeppapig.github.io/www.pebojot.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Edison Pebojot — L3 Data Operations &amp; Cloud Data Engineer">
+  <meta name="twitter:description" content="GCP, BigQuery, Apache Airflow, SQL, Python, and Shell automation for resilient enterprise data operations.">
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Edison Pebojot",
+    "jobTitle": "Data Support Operations Specialist L3",
+    "description": "L3 Data Operations Specialist and Analyst Data Engineer with expertise in GCP, BigQuery, Apache Airflow, SQL, Python, Shell scripting, pipeline automation, and data governance.",
+    "url": "https://mrpeppapig.github.io/www.pebojot.com/",
+    "sameAs": [
+      "https://linkedin.com/in/pebojote",
+      "https://github.com/mrpeppapig"
+    ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "AMA Computer University"
+    },
+    "knowsAbout": [
+      "Google Cloud Platform",
+      "BigQuery",
+      "Apache Airflow",
+      "SQL",
+      "Python",
+      "Bash",
+      "Data Governance",
+      "Data Lineage",
+      "Incident Management",
+      "ETL Pipelines"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="#top" aria-label="Edison Pebojot, back to top">
+        <span class="brand-mark" aria-hidden="true">EP</span>
+        <span>Edison Pebojot</span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            id="menu-toggle"
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Capabilities</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#connect">Connect</a></li>
+          </ul>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle" type="button">
+          <span class="theme-option theme-option-to-dark">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+            <span class="visually-hidden">Switch to dark theme</span>
+          </span>
+          <span class="theme-option theme-option-to-light">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <span class="visually-hidden">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="section section-hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">L3 Data Operations · Cloud Data Engineering</p>
+          <h1 id="main-content" class="hero-name" tabindex="-1">Edison Pebojot</h1>
+          <p class="hero-role">
+            Keeping enterprise cloud data pipelines reliable, automated, and governed.
+          </p>
+          <p class="hero-summary">
+            Data Support Operations Specialist (L3) and Analyst Data Engineer with hands-on expertise across
+            Google Cloud Platform, BigQuery, and Apache Airflow. Proven track record in resolving critical
+            production incidents, eliminating pipeline bottlenecks through SQL, Python, and Bash automation,
+            and reducing Mean Time to Resolution (MTTR).
+          </p>
+
+          <div class="btn-group">
+            <a id="cta-experience" class="btn btn-primary" href="#experience">
+              View Experience
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a id="cta-linkedin" class="btn btn-secondary" href="https://linkedin.com/in/pebojote" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a id="cta-github" class="btn btn-secondary" href="https://github.com/mrpeppapig" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </div>
+
+          <ul class="hero-stack-strip" aria-label="Core platforms and languages">
+            <li class="stack-tag">GCP · BigQuery</li>
+            <li class="stack-tag">Apache Airflow</li>
+            <li class="stack-tag">Advanced SQL</li>
+            <li class="stack-tag">Python</li>
+            <li class="stack-tag">Bash Automation</li>
+            <li class="stack-tag">Data Catalog &amp; Lineage</li>
+          </ul>
         </div>
-        <div class="col-sm-5 bg-light p-2">
-            <span class="desktop__size">
-                <h5 style="text-align: left;" class="block accent fixed">Edison Pebojot</h5>
-            </span>
-            <span class="mobile__size">
-                <h5 style="text-align: center;">Edison Pebojot</h5>
-            </span>
-            <p class="lead" style="text-align: justify">
-                Hello, my name is Edison. I’m an engineer and a doctoral candidate, on the verge of earning my PhD. I
-                have a passion for outdoor adventures and various other activities. Capturing life’s moments through
-                photography is something I enjoy, and I take pleasure in sharing my experiences from the industry, life,
-                and the knowledge I’ve gained.
+
+        <aside class="dossier-card" aria-label="Operational track record summary">
+          <div class="dossier-head">
+            <span>Operational Track Record</span>
+            <span class="dossier-badge">L3 · Enterprise Data</span>
+          </div>
+
+          <div class="dossier-metrics">
+            <div class="metric-cell">
+              <p class="metric-value">384</p>
+              <p class="metric-label">Production processes managed across two shifts during a major outage</p>
+            </div>
+            <div class="metric-cell">
+              <p class="metric-value">&gt;30m</p>
+              <p class="metric-label">Auto-restart ingestion guardrail eliminating downstream delays</p>
+            </div>
+            <div class="metric-cell">
+              <p class="metric-value">5+</p>
+              <p class="metric-label">Standardized SOPs &amp; runbooks authored to lower support MTTR</p>
+            </div>
+            <div class="metric-cell">
+              <p class="metric-value">4+ yrs</p>
+              <p class="metric-label">Enterprise Data Engineering &amp; L3 Production Data Operations</p>
+            </div>
+          </div>
+
+          <div class="pipeline-flow">
+            <p class="pipeline-caption">End-to-End Ownership Lifecycle</p>
+            <div class="pipeline-steps">
+              <div class="pipeline-node">
+                <span class="node-step">01</span>
+                <strong>Ingest</strong>
+                <span class="node-tools">GCS · Control-M</span>
+              </div>
+              <div class="pipeline-node">
+                <span class="node-step">02</span>
+                <strong>Orchestrate</strong>
+                <span class="node-tools">Airflow · DAGs</span>
+              </div>
+              <div class="pipeline-node">
+                <span class="node-step">03</span>
+                <strong>Reconcile</strong>
+                <span class="node-tools">BigQuery · SQL</span>
+              </div>
+              <div class="pipeline-node">
+                <span class="node-step">04</span>
+                <strong>Govern</strong>
+                <span class="node-tools">Lineage · Policy</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Core Value Pillars -->
+    <section id="impact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Core Value</p>
+            <h2 class="section-title">What I Deliver to Data Teams</h2>
+          </div>
+          <p class="section-subtitle">
+            Bridging deep data engineering fundamentals with calm, high-ownership L3 production operations.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-item reveal">
+            <span class="pillar-num">01 / RELIABILITY</span>
+            <h3>Critical Incident Ownership &amp; Root Cause Resolution</h3>
+            <p>
+              Stabilize high-severity outages across hundreds of dependent jobs, isolate concurrency and
+              orchestration race conditions, and ship permanent fixes that eliminate recurring manual retries.
             </p>
-            <div class="gap-1">
-                <!-- <a href="https://www.quora.com/profile/Edison-Pebojot" target="blank">
-                    <img height="32" width="32" class="float-left" src="./assets/images/quora.logo.webp" alt="Quora">
-                </a> -->
-                <a href="https://twitter.com/pebojote" target="blank">
-                    <img height="32" width="32" class="float-left" src="./assets/images/twitter.logo.webp"
-                        alt="Twitter">
-                </a>
-                <a href="https://linkedin.com/in/pebojote" target="blank">
-                    <img height="32" width="32" class="float-left" src="./assets/images/linkedin.logo.webp"
-                        alt="LinkedIn">
-                </a>
-                <!-- <a href="https://stackoverflow.com/users/10233884/edison-pebojot?tab=profile" target="blank">
-                    <img height="32" width="32" class="float-left" src="./assets/images/stackoverflow.logo.webp"
-                        alt="StackOverflow" /></a> -->
-                <!-- <a href="https://fb.com/pebojot.e" target="blank">
-                    <img height="32" width="32" class="float-left" src="./assets/images/facebook.logo.webp"
-                        alt="Facebook" /></a> -->
-                <!-- <a href="https://www.codewars.com/users/workpebojot" target="blank">
-                    <img height="32" width="32" class="float-left" src="./assets/images/codewars.logo.webp"
-                        alt="Codewars" /></a> -->
-                <a href="https://github.com/pebojote" target="blank">
-                    <img height="32" width="32" class="float-left" src="./assets/images/github.logo.webp"
-                        alt="Github" /></a>
-                <a href="https://play.google.com/store/apps/dev?id=4722505601855473962" target="blank">
-                    <img height="32" width="32" class="float-left" src="./assets/images/google.play.logo.webp"
-                        alt="Google Play" /></a>
-            </div>
+          </article>
+
+          <article class="pillar-item reveal">
+            <span class="pillar-num">02 / AUTOMATION</span>
+            <h3>Self-Healing Pipelines &amp; Data Integrity Guardrails</h3>
+            <p>
+              Build Bash, Python, and SQL automation that catches stuck staging files, auto-restarts stalled
+              ingestions, and reconciles target table counts against upstream sources before BI reports drift.
+            </p>
+          </article>
+
+          <article class="pillar-item reveal">
+            <span class="pillar-num">03 / GOVERNANCE</span>
+            <h3>Enterprise Data Lineage &amp; Operational Enablement</h3>
+            <p>
+              Enforce policy tagging for restricted and sensitive datasets across cloud ecosystems while
+              codifying clear SOPs and runbooks so L1/L2 teams resolve escalations faster.
+            </p>
+          </article>
         </div>
-        <div class="col-sm-4 bg-light p-2">
-            <div class="pt-0 pl-3">
-                <p class="card-text">
-                    <b>Born:</b> Dingalan, Aurora, Philippines
-                </p>
-                <p class="card-text">
-                    <b>Education:</b> <a href="{{ author.school_link }}">AMA Computer University (MIT - Master in
-                        Information Technology)</a>
-                </p>
-                </p>
-                <!-- <p class="card-text">
-                    <b>Occupation:</b> Infrastructure Architect
-                </p> -->
-            </div>
-            <div style="display: none;">
-                <ul class="list-group">
-                    {% for post in site.posts %}
-                    <li class="list-group-item">
-                        <a href="{{ post.url }}">{{ post.title }}</a>
-                    </li>
-                    {% endfor %}
-                </ul>
-            </div>
+      </div>
+    </section>
+
+    <!-- Professional Experience -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Career History</p>
+            <h2 class="section-title">Professional Experience</h2>
+          </div>
+          <p class="section-subtitle">
+            Production data operations, ETL pipeline engineering, and enterprise cloud governance.
+          </p>
         </div>
-    </div>
-    <div class="mt-3 mb-3" style="border-style: dashed none none none;"></div>
-    <div class="mt-3 mb-3">
-        <h2 class="display-6" style="text-align: center;">
-            Latest Blog
-        </h2>
-        <h6 class="text-uppercase text-center fw-light">
-            Front-End, Back-End, Full Stack, Architecture
-        </h6>
-    </div>
-    <div class="row">
-        <div class="col bg-light p-0">
-            <div class="list-group m-1">
-                {% for post in site.posts %}
-                {% if post.latest==true %}
-                {% if post.type=="blog" %}
-                <a href="{{ post.blog_url }}" class="list-group-item list-group-item-action border-0 p-0"
-                    style="background-color: transparent">
-                    <div class="card mb-3 rounded">
-                        <div class="row g-0 d-flex align-items-center">
-                            <div class="col-md-6">
-                                <img src="{{ post.image_url }}" class="img-thumbnail" alt="{{ post.title }}">
-                            </div>
-                            <div class="col-md-6">
-                                <div class="card-body">
-                                    <h4 class="card-title">{{ post.title }}</h4>
-                                    <span class="desktop__size ">
-                                        <p class="card-text lead" style="text-align: justify;">
-                                            {{ post.excerpt }}
-                                        </p>
-                                    </span>
-                                    <span class="mobile__size ">
-                                        <p class="card-text lead" style="text-align: justify;">
-                                            {{ post.short_description }}
-                                        </p>
-                                    </span>
-                                    <p class="card-text">
-                                        <small class="text-muted">
-                                            {{ post.date | date_to_string }}
-                                        </small>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <a href="{{ '/blog/' | relative_url }}" class="list-group-item list-group-item-action border-0 p-0"
-                    style="background-color: transparent">
-                    See More
-                </a>
-                {% endif %}
-                {% endif %}
-                {% endfor %}
+
+        <div class="experience-list">
+          <!-- Tenet Global Business Center -->
+          <article class="experience-entry reveal">
+            <div class="role-meta">
+              <p class="role-period">Nov 2024 – Present</p>
+              <h3 class="role-company">Tenet Global Business Center</h3>
+              <p class="role-title">Data Support Operations Specialist L3</p>
+              <p class="role-scope">
+                Tier-3 escalation owner for enterprise GCP, BigQuery, and Apache Airflow data pipelines.
+              </p>
             </div>
-        </div>
-    </div>
-    <div class="mt-3 mb-3" style="border-style: dashed none none none;"></div>
-    <div class="mt-3 mb-3">
-        <h2 class="display-6" style="text-align: center;">
-            Latest Podcast
-        </h2>
-        <h6 class="text-uppercase text-center fw-light">
-            Engineering, Architecture, Science
-        </h6>
-    </div>
-    <div class="row">
-        <div class="col bg-light p-0">
-            <div class="list-group m-1">
-                <!-- PODCAST -->
-                {% assign software_engineering_playlist_podcast_data = site.data.software_engineering_playlist_podcast %}
-                {% for software_engineering_playlist_podcast in software_engineering_playlist_podcast_data %}
-                {% if software_engineering_playlist_podcast.latest=="true" %}
-                <div class="list-group-item list-group-item-action border-0 p-0"
-                    style="background-color: transparent">
-                    <div class="card mb-3 rounded">
-                        <div class="row g-0 d-flex align-items-center">
-                            <div class="col-md-6">
-                                {% if software_engineering_playlist_podcast.type=="video" %}
-                                <!-- <div class="embed-responsive embed-responsive-16by9">
-                                             <video class="embed-responsive-item w-100" controls>
-                                                 <source src="{{ software_engineering_playlist_podcast.thumbnail }}" type="video/mp4">
-                                                 Your browser does not support the video tag.
-                                             </video>
-                                         </div> -->
-                                {% youtube software_engineering_playlist_podcast.thumbnail %}
-                                {% else %}
-                                <img src="{{ software_engineering_playlist_podcast.thumbnail }}" class="img-thumbnail" altsoftware_engineering_playlist_podcast.alt }}">
-                                {% endif %}
-                            </div>
-                            <div class="col-md-6">
-                                <div class="card-body">
-                                    <h4 class="card-title">{{ software_engineering_playlist_podcast.title }}</h4>
-                                    <span class="desktop__size ">
-                                        <p class="card-text lead" style="text-align: justify;">
-                                            {{ software_engineering_playlist_podcast.desktop_description }}
-                                        </p>
-                                    </span>
-                                    <span class="mobile__size ">
-                                        <p class="card-text lead" style="text-align: justify;">
-                                            {{ software_engineering_playlist_podcast.mobile_description }}
-                                        </p>
-                                    </span>
-                                    <p class="card-text">
-                                        <small class="text-muted">
-                                            {{ software_engineering_playlist_podcast.date | date_to_string }}
-                                        </small>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+
+            <div class="achievements-grid">
+              <div class="achievement-item">
+                <div class="achievement-head">
+                  <h4>Critical Incident Management</h4>
+                  <span class="achievement-tag">Business Continuity</span>
                 </div>
-                <a href="{{software_engineering_playlist_podcast.page_url}}" class="list-group-item list-group-item-action border-0 p-0"
-                    style="background-color: transparent">
-                    See More
-                </a>
-                {% endif %}
-                {% endfor %}
+                <p>
+                  Managed a major production system outage in October 2025, successfully coordinating and
+                  recovering <strong>384 processes across two shifts</strong> to safeguard business continuity.
+                </p>
+              </div>
+
+              <div class="achievement-item">
+                <div class="achievement-head">
+                  <h4>Pipeline Optimization &amp; Auto-Recovery</h4>
+                  <span class="achievement-tag">Bash · Airflow</span>
+                </div>
+                <p>
+                  Implemented auto-restart logic for ingestion tasks running longer than 30 minutes to
+                  eliminate downstream delays, and built a Shell script to detect stuck staging files
+                  incorrectly flagged as successful by Airflow.
+                </p>
+              </div>
+
+              <div class="achievement-item">
+                <div class="achievement-head">
+                  <h4>Root Cause Analysis</h4>
+                  <span class="achievement-tag">DAG Reliability</span>
+                </div>
+                <p>
+                  Diagnosed and permanently resolved recurring concurrent access failures in the
+                  <code>discharge_status_daily_load</code> DAG, achieving reliable unattended execution
+                  without manual retries.
+                </p>
+              </div>
+
+              <div class="achievement-item">
+                <div class="achievement-head">
+                  <h4>Data Integrity Reconciliation</h4>
+                  <span class="achievement-tag">BigQuery · SQL</span>
+                </div>
+                <p>
+                  Authored automated SQL verification scripts to audit target table row counts and reconcile
+                  data mismatches, surfacing silent gaps missed by L1/L2 monitoring.
+                </p>
+              </div>
+
+              <div class="achievement-item">
+                <div class="achievement-head">
+                  <h4>Governance &amp; Compliance</h4>
+                  <span class="achievement-tag">Data Lineage</span>
+                </div>
+                <p>
+                  Led the Lineage Tracing Policy Tagging initiative—mapping end-to-end data flows and
+                  applying <code>restricted/sensitive</code> classification tags across the enterprise data
+                  ecosystem.
+                </p>
+              </div>
+
+              <div class="achievement-item">
+                <div class="achievement-head">
+                  <h4>Operational Documentation</h4>
+                  <span class="achievement-tag">MTTR Reduction</span>
+                </div>
+                <p>
+                  Authored <strong>5+ standardized SOPs</strong> (including &ldquo;Table Not Found&rdquo; and
+                  &ldquo;Wrong Password&rdquo; playbooks) and runbooks, materially reducing troubleshooting
+                  time across support tiers.
+                </p>
+              </div>
             </div>
-        </div>
-    </div>
-    <div class="mt-3 mb-3" style="border-style: dashed none none none;"></div>
-    <div class="mt-3 mb-3">
-        <h2 class="display-6" style="text-align: center;">
-            Latest Project
-        </h2>
-        <h6 class="text-uppercase text-center fw-light">
-            Linux, Android, Progressive Web App, Package
-        </h6>
-    </div>
-    <div class="row">
-        <div class="col bg-light p-0">
-            <div class="list-group m-1">
-                {% for post in site.posts %}
-                {% if post.latest==true %}
-                {% if post.type=="project" %}
-                <a href="{{ post.project_url }}" class="list-group-item list-group-item-action border-0 p-0"
-                    style="background-color: transparent">
-                    <div class="card mb-3 rounded">
-                        <div class="row g-0 d-flex align-items-center">
-                            <div class="col-md-6">
-                                <img src="{{ post.image_url }}" class="img-thumbnail" alt="{{ post.title }}">
-                            </div>
-                            <div class="col-md-6">
-                                <div class="card-body">
-                                    <h4 class="card-title">{{ post.title }}</h4>
-                                    <span class="desktop__size ">
-                                        <p class="card-text lead" style="text-align: justify;">
-                                            {{ post.excerpt }}
-                                        </p>
-                                    </span>
-                                    <span class="mobile__size ">
-                                        <p class="card-text lead" style="text-align: justify;">
-                                            {{ post.short_description }}
-                                        </p>
-                                    </span>
-                                    <p class="card-text">
-                                        <small class="text-muted">
-                                            {{ post.date | date_to_string }}
-                                        </small>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <a href="{{ '/project/' | relative_url }}" class="list-group-item list-group-item-action border-0 p-0"
-                    style="background-color: transparent">
-                    See More
-                </a>
-                {% endif %}
-                {% endif %}
-                {% endfor %}
+          </article>
+
+          <!-- DXC Technology -->
+          <article class="experience-entry reveal">
+            <div class="role-meta">
+              <p class="role-period">Mar 2022 – Nov 2024</p>
+              <h3 class="role-company">DXC Technology</h3>
+              <p class="role-title">Analyst Data Engineer</p>
+              <p class="role-scope">
+                End-to-end ETL engineering, dataset ingestion, and database operations for enterprise analytics.
+              </p>
             </div>
+
+            <div>
+              <ul class="role-bullets">
+                <li>
+                  Designed, built, and maintained scalable data pipelines to reliably ingest and transform
+                  large enterprise datasets.
+                </li>
+                <li>
+                  Partnered with cross-functional engineering and business stakeholders to translate reporting
+                  needs into clear data requirements and strict data quality standards.
+                </li>
+                <li>
+                  Executed ongoing ETL operations and database management supporting downstream business
+                  intelligence and analytics platforms.
+                </li>
+              </ul>
+            </div>
+          </article>
         </div>
+      </div>
+    </section>
+
+    <!-- Technical Capabilities -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Technical Stack</p>
+            <h2 class="section-title">Capabilities &amp; Tooling</h2>
+          </div>
+          <p class="section-subtitle">
+            Core cloud platforms, scripting languages, and operational disciplines used in production.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <span class="skill-category-index">01 · Cloud &amp; Orchestration</span>
+            <h3>Cloud Data Platforms</h3>
+            <p>
+              Building, scheduling, and governing high-volume cloud data workflows across managed warehouse,
+              storage, serverless compute, and orchestration layers.
+            </p>
+            <ul class="skill-tags" aria-label="Cloud and orchestration skills">
+              <li>Google Cloud Platform</li>
+              <li>BigQuery</li>
+              <li>Google Cloud Storage (GCS)</li>
+              <li>Cloud Run</li>
+              <li>Data Catalog</li>
+              <li>Cloud SQL</li>
+              <li>Apache Airflow</li>
+              <li>Google Workflows</li>
+              <li>Azure Fundamentals</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <span class="skill-category-index">02 · Languages &amp; Automation</span>
+            <h3>Engineering &amp; Scripting</h3>
+            <p>
+              Writing production SQL reconciliations, Python utilities, and resilient Bash automation to
+              eliminate operational toil across batch schedulers, DAGs, and containerized workflows.
+            </p>
+            <ul class="skill-tags" aria-label="Languages and automation tools">
+              <li>Advanced SQL</li>
+              <li>Python</li>
+              <li>Shell Scripting (Bash)</li>
+              <li>Control-M</li>
+              <li>DAG Management</li>
+              <li>ETL / ELT Design</li>
+              <li>Docker</li>
+              <li>GitHub Actions</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <span class="skill-category-index">03 · Reliability &amp; Governance</span>
+            <h3>Operations &amp; Compliance</h3>
+            <p>
+              Driving structured incident response, deep root cause analysis, enterprise data classification,
+              and repeatable runbook engineering.
+            </p>
+            <ul class="skill-tags" aria-label="Operations and governance specialties">
+              <li>L3 Incident Management</li>
+              <li>Root Cause Analysis</li>
+              <li>Data Lineage</li>
+              <li>Policy Tagging</li>
+              <li>Data Reconciliation</li>
+              <li>Process Optimization</li>
+              <li>SOP &amp; Runbook Authoring</li>
+              <li>MTTR Reduction</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Engineering Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Open Source &amp; Engineering</p>
+            <h2 class="section-title">Selected Technical Projects</h2>
+          </div>
+          <p class="section-subtitle">
+            Hands-on Python data pipelines, containerized APIs, and cross-platform developer tooling.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-meta">
+              <span class="project-domain">Automated Data Pipeline · AI</span>
+              <span>Python</span>
+            </div>
+            <h3>Stock Market Daily Briefing AI</h3>
+            <p class="project-summary">
+              Containerized Python pipeline that ingests daily market data via <code>yfinance</code> and
+              <code>pandas</code>, generates structured AI market briefings, and renders templated Jinja2
+              reports on an automated schedule.
+            </p>
+            <ul class="project-stack" aria-label="Technology stack for Stock Market Daily Briefing AI">
+              <li>Python</li>
+              <li>pandas</li>
+              <li>yfinance</li>
+              <li>OpenAI API</li>
+              <li>Jinja2</li>
+              <li>Docker</li>
+              <li>GitHub Actions</li>
+            </ul>
+            <div class="project-actions">
+              <button type="button" class="btn btn-secondary" data-project-id="briefing-ai">
+                Architecture Notes
+              </button>
+              <a class="btn btn-ghost" href="https://github.com/mrpeppapig/Stock-Market-Daily-Briefing-Artificial-Intelligence" target="_blank" rel="noopener noreferrer">
+                View Repository
+                <span class="visually-hidden">for Stock Market Daily Briefing AI on GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-meta">
+              <span class="project-domain">Containerized API Service</span>
+              <span>Python</span>
+            </div>
+            <h3>Stock Market Live API</h3>
+            <p class="project-summary">
+              Production-ready Flask REST API backed by the Gemini API with a 15-minute in-memory TTL
+              caching layer, structured logging, CORS support, and Waitress WSGI serving inside Docker.
+            </p>
+            <ul class="project-stack" aria-label="Technology stack for Stock Market Live API">
+              <li>Python</li>
+              <li>Flask</li>
+              <li>Waitress WSGI</li>
+              <li>Gemini API</li>
+              <li>TTL Caching</li>
+              <li>Docker</li>
+            </ul>
+            <div class="project-actions">
+              <button type="button" class="btn btn-secondary" data-project-id="live-api">
+                Architecture Notes
+              </button>
+              <a class="btn btn-ghost" href="https://github.com/mrpeppapig/Stock-Market-Live-API" target="_blank" rel="noopener noreferrer">
+                View Repository
+                <span class="visually-hidden">for Stock Market Live API on GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-meta">
+              <span class="project-domain">Developer Tooling · Cross-Platform</span>
+              <span>TypeScript</span>
+            </div>
+            <h3>Muon — Package Discovery Studio</h3>
+            <p class="project-summary">
+              Multi-ecosystem package discovery and evaluation workspace spanning npm, PyPI, Crates.io, and
+              GitHub with transparent 0–100 health scoring, side-by-side comparison, and bulk install script
+              generation.
+            </p>
+            <ul class="project-stack" aria-label="Technology stack for Muon">
+              <li>TypeScript</li>
+              <li>React 19</li>
+              <li>Vite</li>
+              <li>Electron</li>
+              <li>Capacitor</li>
+              <li>Vitest</li>
+            </ul>
+            <div class="project-actions">
+              <button type="button" class="btn btn-secondary" data-project-id="muon">
+                Architecture Notes
+              </button>
+              <a class="btn btn-ghost" href="https://github.com/mrpeppapig/Muon" target="_blank" rel="noopener noreferrer">
+                View Repository
+                <span class="visually-hidden">for Muon on GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-meta">
+              <span class="project-domain">Backend API Architecture</span>
+              <span>C#</span>
+            </div>
+            <h3>RX — Minimal Web API</h3>
+            <p class="project-summary">
+              Lightweight RESTful backend service built on ASP.NET Core Minimal APIs, focused on low
+              boilerplate, clean routing, and maintainable endpoint composition.
+            </p>
+            <ul class="project-stack" aria-label="Technology stack for RX">
+              <li>C#</li>
+              <li>ASP.NET Core</li>
+              <li>Minimal APIs</li>
+              <li>REST</li>
+            </ul>
+            <div class="project-actions">
+              <button type="button" class="btn btn-secondary" data-project-id="rx-api">
+                Architecture Notes
+              </button>
+              <a class="btn btn-ghost" href="https://github.com/mrpeppapig/RX" target="_blank" rel="noopener noreferrer">
+                View Repository
+                <span class="visually-hidden">for RX Minimal Web API on GitHub</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Academic Background</p>
+            <h2 class="section-title">Education</h2>
+          </div>
+        </div>
+
+        <article class="education-card reveal">
+          <div>
+            <h3>AMA Computer University</h3>
+            <p class="education-degree">Bachelor of Science in Information Technology</p>
+          </div>
+          <span class="education-year">Class of 2021</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Connect -->
+    <section id="connect" class="section">
+      <div class="container">
+        <div class="connect-panel reveal">
+          <div>
+            <p class="section-kicker">Professional Contact</p>
+            <h2>Let&rsquo;s Connect</h2>
+            <p>
+              Open to conversations around L3 Data Operations, Cloud Data Engineering, GCP/BigQuery
+              reliability, and pipeline automation. Reach out via LinkedIn or review source code on GitHub.
+            </p>
+          </div>
+          <div class="btn-group">
+            <a id="connect-linkedin" class="btn btn-primary" href="https://linkedin.com/in/pebojote" target="_blank" rel="noopener noreferrer">
+              Connect on LinkedIn
+            </a>
+            <a id="connect-github" class="btn btn-secondary" href="https://github.com/mrpeppapig" target="_blank" rel="noopener noreferrer">
+              Explore GitHub
+            </a>
+            <button id="print-summary-btn" class="btn btn-secondary" type="button">
+              Print Summary
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Edison Pebojot. Built with semantic HTML, modern CSS, and zero runtime frameworks.</p>
+      <div class="footer-links">
+        <a href="https://linkedin.com/in/pebojote" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/mrpeppapig" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/mrpeppapig/www.pebojot.com" target="_blank" rel="noopener noreferrer">Site Source</a>
+      </div>
     </div>
-</div>
+  </footer>
+
+  <!-- Native Project Architecture Modal -->
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p id="dialog-kicker" class="dialog-kicker"></p>
+        <h2 id="dialog-title"></h2>
+      </div>
+      <button id="dialog-close-btn" class="dialog-close" type="button" aria-label="Close project notes">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <div>
+        <h3>Overview</h3>
+        <p id="dialog-overview"></p>
+      </div>
+      <div>
+        <h3>Key Engineering Highlights</h3>
+        <ul id="dialog-highlights" class="dialog-list"></ul>
+      </div>
+    </div>
+
+    <div class="dialog-footer">
+      <a id="dialog-repo-link" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+        Open on GitHub
+      </a>
+      <button id="dialog-dismiss-btn" class="btn btn-secondary" type="button">
+        Close
+      </button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
